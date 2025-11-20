@@ -16,6 +16,7 @@ __all__ = [
     "data_editor",
     "data_explorer",
     "dataframe",
+    "dataframe_explorer",
     "date_range",
     "date",
     "datetime",
@@ -52,6 +53,7 @@ from marimo._plugins.ui._impl.data_editor import (
 )
 from marimo._plugins.ui._impl.data_explorer import data_explorer
 from marimo._plugins.ui._impl.dataframes.dataframe import dataframe
+from marimo._plugins.ui._impl.dataframe_explorer import dataframe_explorer
 from marimo._plugins.ui._impl.dates import (
     date,
     date_range,
