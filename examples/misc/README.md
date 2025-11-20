@@ -1,10 +1,17 @@
-# Misc ✨ 
+# Misc ✨
 
 A hodgepodge of examples!
 
 > [!TIP]
 > Submit a
 > [pull request](https://github.com/marimo-team/marimo/pulls) to add an example!
+
+## Featured Examples
+
+- **faceted_search.py** - Interactive faceted search interface with sidebar filters, metrics, and data exploration
+- **faceted_search_advanced.py** - Advanced faceted search with dynamic facet counts and real-time updates
+- **filterable_table.py** - Simple table filtering with dropdowns and range sliders
+- **pokemon_stats.py** - Multi-select filtering with interactive charts and drill-down views
 
 ## Running examples
 
