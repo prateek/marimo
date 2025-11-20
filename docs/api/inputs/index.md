@@ -12,6 +12,7 @@ powerful notebooks and apps. These elements are available in `marimo.ui`.
 | [`marimo.ui.checkbox`][marimo.ui.checkbox] | Create checkboxes |
 | [`marimo.ui.code_editor`][marimo.ui.code_editor] | Create code editors |
 | [`marimo.ui.dataframe`][marimo.ui.dataframe] | Interactive dataframes |
+| [`marimo.ui.dataframe_explorer`](dataframe_explorer.md) | Kibana-style dataframe explorer |
 | [`marimo.ui.data_explorer`][marimo.ui.data_explorer] | Explore data |
 | [`marimo.ui.date`][marimo.ui.date] | Date picker |
 | [`marimo.ui.datetime`][marimo.ui.datetime] | Date and time picker |

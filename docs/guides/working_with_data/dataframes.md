@@ -128,6 +128,26 @@ def __():
 
 ///
 
+## Exploring log-style dataframes
+
+When you're working with event streams or logs, [`mo.ui.dataframe_explorer`](../../api/inputs/dataframe_explorer.md) gives you a Kibana-like experience directly inside marimo. A timeline histogram, relative time presets, and facet filters stay in sync with the dataframe table so you can drill into incidents without writing a single query.
+
+```python
+import marimo as mo
+import pandas as pd
+
+logs = pd.read_parquet("s3://my-bucket/app-events.parquet")
+explorer = mo.ui.dataframe_explorer(
+    logs,
+    timestamp="event_time",
+    facets=["service", "level", "region"],
+)
+explorer
+
+# Continue analysis with the filtered dataframe
+filtered_logs = explorer.value
+```
+
 ## Transforming dataframes
 
 ### No-code transformations
