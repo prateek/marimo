@@ -19,6 +19,7 @@ import { DictPlugin } from "./impl/DictPlugin";
 import { DropdownPlugin } from "./impl/DropdownPlugin";
 import { DataExplorerPlugin } from "./impl/data-explorer/DataExplorerPlugin";
 import { DataFramePlugin } from "./impl/data-frames/DataFramePlugin";
+import { DataFrameExplorerPlugin } from "./impl/data-frames/DataFrameExplorerPlugin";
 import { FileBrowserPlugin } from "./impl/FileBrowserPlugin";
 import { FileUploadPlugin } from "./impl/FileUploadPlugin";
 import { FormPlugin } from "./impl/FormPlugin";
@@ -83,6 +84,7 @@ export const UI_PLUGINS: IPlugin<any, unknown>[] = [
   ChatPlugin,
   DataExplorerPlugin,
   DataFramePlugin,
+  DataFrameExplorerPlugin,
   LazyPlugin,
   DownloadPlugin,
   AnyWidgetPlugin,
