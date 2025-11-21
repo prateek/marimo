@@ -28,6 +28,7 @@ import { NumberPlugin } from "./impl/NumberPlugin";
 import { PanelPlugin } from "./impl/panel/PanelPlugin";
 import { PlotlyPlugin } from "./impl/plotly/PlotlyPlugin";
 import { RadioPlugin } from "./impl/RadioPlugin";
+import { TimeseriesPlugin } from "./impl/timeseries/TimeseriesPlugin";
 import { RangeSliderPlugin } from "./impl/RangeSliderPlugin";
 import { RefreshPlugin } from "./impl/RefreshPlugin";
 import { SliderPlugin } from "./impl/SliderPlugin";
@@ -80,6 +81,7 @@ export const UI_PLUGINS: IPlugin<any, unknown>[] = [
   new TextInputPlugin(),
   new VegaPlugin(),
   new PlotlyPlugin(),
+  new TimeseriesPlugin(),
   ChatPlugin,
   DataExplorerPlugin,
   DataFramePlugin,
