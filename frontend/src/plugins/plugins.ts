@@ -35,6 +35,7 @@ import { SwitchPlugin } from "./impl/SwitchPlugin";
 import { TabsPlugin } from "./impl/TabsPlugin";
 import { TextAreaPlugin } from "./impl/TextAreaPlugin";
 import { TextInputPlugin } from "./impl/TextInputPlugin";
+import { TimeseriesPlugin } from "./impl/timeseries/TimeseriesPlugin";
 import { VegaPlugin } from "./impl/vega/VegaPlugin";
 import { AccordionPlugin } from "./layout/AccordionPlugin";
 import { CalloutPlugin } from "./layout/CalloutPlugin";
@@ -78,6 +79,7 @@ export const UI_PLUGINS: IPlugin<any, unknown>[] = [
   new TabsPlugin(),
   new TextAreaPlugin(),
   new TextInputPlugin(),
+  new TimeseriesPlugin(),
   new VegaPlugin(),
   new PlotlyPlugin(),
   ChatPlugin,
