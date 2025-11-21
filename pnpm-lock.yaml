@@ -484,6 +484,9 @@ importers:
       typescript-memoize:
         specifier: ^1.1.1
         version: 1.1.1
+      uplot:
+        specifier: ^1.6.32
+        version: 1.6.32
       use-acp:
         specifier: 0.2.5
         version: 0.2.5(@types/react@19.1.12)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(use-sync-external-store@1.5.0(react@19.1.1))
@@ -9683,6 +9686,9 @@ packages:
   update-diff@1.1.0:
     resolution: {integrity: sha512-rCiBPiHxZwT4+sBhEbChzpO5hYHjm91kScWgdHf4Qeafs6Ba7MBl+d9GlGv72bcTZQO0sLmtQS1pHSWoCLtN/A==}
 
+  uplot@1.6.32:
+    resolution: {integrity: sha512-KIMVnG68zvu5XXUbC4LQEPnhwOxBuLyW1AHtpm6IKTXImkbLgkMy+jabjLgSLMasNuGGzQm/ep3tOkyTxpiQIw==}
+
   uri-js-replace@1.0.1:
     resolution: {integrity: sha512-W+C9NWNLFOoBI2QWDp4UT9pv65r2w5Cx+3sTYFvtMdDBxkKt1syCqsUdSFAChbEe1uK5TfS04wt/nGwmaeIQ0g==}
 
@@ -14821,14 +14827,14 @@ snapshots:
       chai: 5.2.1
       tinyrainbow: 2.0.0
 
-  '@vitest/mocker@3.2.4(msw@2.11.1(@types/node@20.19.21)(typescript@5.9.3))(rolldown-vite@7.2.2(@types/node@24.10.0)(esbuild@0.25.9)(jiti@2.5.1)(terser@5.44.1)(yaml@2.8.1))':
+  '@vitest/mocker@3.2.4(msw@2.11.1(@types/node@20.19.21)(typescript@5.9.3))(rolldown-vite@7.2.2(@types/node@20.19.21)(esbuild@0.25.9)(jiti@2.5.1)(terser@5.44.1)(yaml@2.8.1))':
     dependencies:
       '@vitest/spy': 3.2.4
       estree-walker: 3.0.3
       magic-string: 0.30.18
     optionalDependencies:
       msw: 2.11.1(@types/node@20.19.21)(typescript@5.9.3)
-      vite: rolldown-vite@7.2.2(@types/node@24.10.0)(esbuild@0.25.9)(jiti@2.5.1)(terser@5.44.1)(yaml@2.8.1)
+      vite: rolldown-vite@7.2.2(@types/node@20.19.21)(esbuild@0.25.9)(jiti@2.5.1)(terser@5.44.1)(yaml@2.8.1)
 
   '@vitest/mocker@3.2.4(msw@2.11.1(@types/node@24.10.0)(typescript@5.9.3))(rolldown-vite@7.2.2(@types/node@24.10.0)(esbuild@0.25.9)(jiti@2.5.1)(terser@5.44.1)(yaml@2.8.1))':
     dependencies:
@@ -21295,6 +21301,8 @@ snapshots:
 
   update-diff@1.1.0: {}
 
+  uplot@1.6.32: {}
+
   uri-js-replace@1.0.1: {}
 
   uri-js@4.4.1:
@@ -21737,7 +21745,7 @@ snapshots:
     dependencies:
       '@types/chai': 5.2.2
       '@vitest/expect': 3.2.4
-      '@vitest/mocker': 3.2.4(msw@2.11.1(@types/node@20.19.21)(typescript@5.9.3))(rolldown-vite@7.2.2(@types/node@24.10.0)(esbuild@0.25.9)(jiti@2.5.1)(terser@5.44.1)(yaml@2.8.1))
+      '@vitest/mocker': 3.2.4(msw@2.11.1(@types/node@20.19.21)(typescript@5.9.3))(rolldown-vite@7.2.2(@types/node@20.19.21)(esbuild@0.25.9)(jiti@2.5.1)(terser@5.44.1)(yaml@2.8.1))
       '@vitest/pretty-format': 3.2.4
       '@vitest/runner': 3.2.4
       '@vitest/snapshot': 3.2.4

@@ -166,6 +166,7 @@
     "thememirror": "^2.0.1",
     "timestring": "^7.0.0",
     "typescript-memoize": "^1.1.1",
+    "uplot": "^1.6.32",
     "use-acp": "0.2.5",
     "use-resize-observer": "^9.1.0",
     "vega-lite": "6.4.0",
