@@ -61,6 +61,24 @@ See login and authentication instructions in the [Gemini CLI documentation](http
     npx stdio-to-ws "cmd /c npx @google/gemini-cli --experimental-acp" --port 3019
     ```
 
+### Codex Agent
+
+Codex CLI agent that uses the Agent Client Protocol to help you with coding tasks.
+
+**Connection command:**
+
+=== "macOS/Linux"
+
+    ```bash
+    npx stdio-to-ws "npx @zed-industries/codex-acp" --port 3021
+    ```
+
+=== "Windows"
+
+    ```bash
+    npx stdio-to-ws "cmd /c npx @zed-industries/codex-acp" --port 3021
+    ```
+
 ## Connecting to an agent
 
 1. **Start the agent server**: Run the connection command for your chosen agent in a terminal
@@ -88,7 +106,7 @@ See login and authentication instructions in the [Gemini CLI documentation](http
 
 !!! info "Custom agents"
 
-    Support for custom agents is coming soon. This will allow you to connect to your own ACP-compatible agents
+    Support for custom agents is coming soon. This will allow you to connect to your own ACP-compatible agents. Currently, marimo supports Claude Code, Gemini, and Codex agents out of the box.
 
 ## Troubleshooting
 
