@@ -61,6 +61,36 @@ See login and authentication instructions in the [Gemini CLI documentation](http
     npx stdio-to-ws "cmd /c npx @google/gemini-cli --experimental-acp" --port 3019
     ```
 
+### Codex Agent
+
+OpenAI's Codex agent uses your OpenAI API key to help you with coding tasks. It is a lightweight coding agent that runs in your terminal.
+
+**Installation and setup:**
+
+```bash
+# Install
+npm install -g @openai/codex
+
+# Set up your OpenAI API key
+export OPENAI_API_KEY="your-api-key"
+```
+
+See full setup instructions in the [Codex CLI documentation](https://github.com/openai/codex#readme).
+
+**Connection command:**
+
+=== "macOS/Linux"
+
+    ```bash
+    npx stdio-to-ws "npx @openai/codex --experimental-acp" --port 3021
+    ```
+
+=== "Windows"
+
+    ```bash
+    npx stdio-to-ws "cmd /c npx @openai/codex --experimental-acp" --port 3021
+    ```
+
 ## Connecting to an agent
 
 1. **Start the agent server**: Run the connection command for your chosen agent in a terminal
@@ -86,9 +116,14 @@ See login and authentication instructions in the [Gemini CLI documentation](http
 
 ## Custom agents
 
-!!! info "Custom agents"
+marimo supports any agent that implements the [Agent Client Protocol](https://agentclientprotocol.com/) (ACP). To connect a custom ACP-compatible agent:
 
-    Support for custom agents is coming soon. This will allow you to connect to your own ACP-compatible agents
+1. Start your agent server with ACP support
+2. Use `stdio-to-ws` to bridge the agent to a WebSocket:
+   ```bash
+   npx stdio-to-ws "your-agent-command --acp-flag" --port YOUR_PORT
+   ```
+3. The agent will appear in marimo's agent panel dropdown once connected
 
 ## Troubleshooting
 

@@ -253,7 +253,7 @@ const AGENT_CONFIG: Record<ExternalAgentId, AgentConfig> = {
   },
   codex: {
     port: 3021,
-    command: "npx @zed-industries/codex-acp",
+    command: "npx @openai/codex --experimental-acp",
     webSocketUrl: "ws://localhost:3021/message",
     sessionSupport: "single",
   },
