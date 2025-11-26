@@ -632,13 +632,15 @@ describe("state utility functions", () => {
   });
 
   describe("getAgentDisplayName", () => {
-    it("should capitalize agent names", () => {
+    it("should return configured agent names", () => {
       expect({
         claude: getAgentDisplayName("claude"),
         gemini: getAgentDisplayName("gemini"),
+        codex: getAgentDisplayName("codex"),
       }).toMatchInlineSnapshot(`
         {
           "claude": "Claude",
+          "codex": "Codex CLI",
           "gemini": "Gemini",
         }
       `);
@@ -671,6 +673,20 @@ describe("state utility functions", () => {
       vi.spyOn(shortcuts, "isPlatformWindows").mockReturnValue(true);
       expect(getAgentConnectionCommand("gemini")).toMatchInlineSnapshot(`
         "npx stdio-to-ws "cmd /c npx @google/gemini-cli --experimental-acp" --port 3019"
+      `);
+    });
+
+    it("should return correct command for codex on non-Windows", () => {
+      vi.spyOn(shortcuts, "isPlatformWindows").mockReturnValue(false);
+      expect(getAgentConnectionCommand("codex")).toMatchInlineSnapshot(`
+        "npx stdio-to-ws "npx @zed-industries/codex-acp" --port 3021"
+      `);
+    });
+
+    it("should return correct command for codex on Windows", () => {
+      vi.spyOn(shortcuts, "isPlatformWindows").mockReturnValue(true);
+      expect(getAgentConnectionCommand("codex")).toMatchInlineSnapshot(`
+        "npx stdio-to-ws "cmd /c npx @zed-industries/codex-acp" --port 3021"
       `);
     });
   });

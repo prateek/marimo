@@ -2,7 +2,6 @@
 
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
-import { capitalize } from "lodash-es";
 import { isPlatformWindows } from "@/core/hotkeys/shortcuts";
 import { jotaiJsonStorage } from "@/utils/storage/jotai";
 import type { TypedString } from "@/utils/typed";
@@ -219,23 +218,12 @@ export function getSessionsByAgent(
     .sort((a, b) => b.lastUsedAt - a.lastUsedAt);
 }
 
-export function getAllAgentIds(): ExternalAgentId[] {
-  return ["claude", "gemini", "codex"];
-}
-
-export function getAgentDisplayName(agentId: ExternalAgentId): string {
-  return capitalize(agentId);
-}
-
-export function getAgentWebSocketUrl(agentId: ExternalAgentId): string {
-  return AGENT_CONFIG[agentId].webSocketUrl;
-}
-
 interface AgentConfig {
   port: number;
   command: string;
   webSocketUrl: string;
   sessionSupport: SessionSupportType;
+  displayName: string;
 }
 
 const AGENT_CONFIG: Record<ExternalAgentId, AgentConfig> = {
@@ -244,20 +232,35 @@ const AGENT_CONFIG: Record<ExternalAgentId, AgentConfig> = {
     command: "npx @zed-industries/claude-code-acp",
     webSocketUrl: "ws://localhost:3017/message",
     sessionSupport: "single",
+    displayName: "Claude",
   },
   gemini: {
     port: 3019,
     command: "npx @google/gemini-cli --experimental-acp",
     webSocketUrl: "ws://localhost:3019/message",
     sessionSupport: "single",
+    displayName: "Gemini",
   },
   codex: {
     port: 3021,
     command: "npx @zed-industries/codex-acp",
     webSocketUrl: "ws://localhost:3021/message",
     sessionSupport: "single",
+    displayName: "Codex CLI",
   },
 };
+
+export function getAllAgentIds(): ExternalAgentId[] {
+  return Object.keys(AGENT_CONFIG) as ExternalAgentId[];
+}
+
+export function getAgentDisplayName(agentId: ExternalAgentId): string {
+  return AGENT_CONFIG[agentId].displayName;
+}
+
+export function getAgentWebSocketUrl(agentId: ExternalAgentId): string {
+  return AGENT_CONFIG[agentId].webSocketUrl;
+}
 
 export function getAgentSessionSupport(
   agentId: ExternalAgentId,

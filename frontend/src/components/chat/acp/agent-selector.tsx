@@ -22,7 +22,9 @@ import {
   addSession,
   agentSessionStateAtom,
   type ExternalAgentId,
+  getAgentDisplayName,
   getAgentSessionSupport,
+  getAllAgentIds,
   selectedTabAtom,
 } from "./state";
 
@@ -31,51 +33,36 @@ interface AgentSelectorProps {
   className?: string;
 }
 
-const AVAILABLE_AGENTS = [
-  {
-    id: "claude",
-    displayName: "Claude",
-    iconId: "anthropic",
-  },
-  {
-    id: "gemini",
-    displayName: "Gemini",
-    iconId: "google",
-  },
-  {
-    id: "codex",
-    displayName: "Codex",
-    iconId: "openai",
-  },
-] as const;
+const AVAILABLE_AGENT_IDS = getAllAgentIds();
 
 interface AgentMenuItemProps {
-  agent: (typeof AVAILABLE_AGENTS)[number];
+  agentId: ExternalAgentId;
   onSelect: (agentId: ExternalAgentId) => void;
   existingSessions: AgentSession[];
 }
 
 const AgentMenuItem = memo<AgentMenuItemProps>(
-  ({ agent, onSelect, existingSessions }) => {
-    const sessionSupport = getAgentSessionSupport(agent.id);
+  ({ agentId, onSelect, existingSessions }) => {
+    const sessionSupport = getAgentSessionSupport(agentId);
+    const displayName = getAgentDisplayName(agentId);
     const hasExistingSession = existingSessions.some(
-      (s) => s.agentId === agent.id,
+      (s) => s.agentId === agentId,
     );
 
     const getText = () => {
       if (sessionSupport === "single" && hasExistingSession) {
-        return `Reset ${agent.displayName} session`;
+        return `Reset ${displayName} session`;
       }
-      return `New ${agent.displayName} session`;
+      return `New ${displayName} session`;
     };
 
     return (
       <DropdownMenuItem
-        onClick={() => onSelect(agent.id)}
+        onClick={() => onSelect(agentId)}
         className="cursor-pointer"
       >
         <div className="flex items-center w-full">
-          <AiProviderIcon provider={agent.iconId} className="h-3 w-3 mr-2" />
+          <AiProviderIcon provider={agentId} className="h-3 w-3 mr-2" />
           <span>{getText()}</span>
         </div>
       </DropdownMenuItem>
@@ -119,10 +106,10 @@ export const AgentSelector: React.FC<AgentSelectorProps> = memo(
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-fit">
-          {AVAILABLE_AGENTS.map((agent) => (
+          {AVAILABLE_AGENT_IDS.map((agentId) => (
             <AgentMenuItem
-              key={agent.id}
-              agent={agent}
+              key={agentId}
+              agentId={agentId}
               onSelect={handleCreateSession}
               existingSessions={sessionState.sessions}
             />
@@ -136,10 +123,7 @@ export const AgentSelector: React.FC<AgentSelectorProps> = memo(
               Note: This must be in the directory{" "}
               {Paths.dirname(filename ?? "")}
             </div>
-            <AgentDocs
-              agents={AVAILABLE_AGENTS.map((agent) => agent.id)}
-              showCopy={true}
-            />
+            <AgentDocs agents={AVAILABLE_AGENT_IDS} showCopy={true} />
           </div>
         </DropdownMenuContent>
       </DropdownMenu>
