@@ -46,5 +46,6 @@ automatically run with the element's latest value.
 |-------------|-------------|
 | [`marimo.ui.altair_chart`][marimo.ui.altair_chart] | Interactive Altair charts |
 | [`marimo.ui.plotly`][marimo.ui.plotly] | Interactive Plotly charts |
+| [`marimo.ui.grafana_time_series`][marimo.ui.grafana_time_series] | Grafana-compatible time series charts |
 | [`marimo.mpl.interactive`][marimo.mpl.interactive] | Interactive Matplotlib plots |
 | [`marimo.ui.anywidget`][marimo.ui.anywidget] | Custom widgets |

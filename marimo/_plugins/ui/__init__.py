@@ -23,6 +23,7 @@ __all__ = [
     "dictionary",
     "dropdown",
     "file_browser",
+    "grafana_time_series",
     "file",
     "form",
     "microphone",
@@ -59,6 +60,7 @@ from marimo._plugins.ui._impl.dates import (
 )
 from marimo._plugins.ui._impl.dictionary import dictionary
 from marimo._plugins.ui._impl.file_browser import file_browser
+from marimo._plugins.ui._impl.grafana_timeseries import grafana_time_series
 from marimo._plugins.ui._impl.from_anywidget import anywidget
 from marimo._plugins.ui._impl.from_panel import panel
 from marimo._plugins.ui._impl.input import (

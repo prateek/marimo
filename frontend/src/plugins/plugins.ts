@@ -27,6 +27,7 @@ import { MultiselectPlugin } from "./impl/MultiselectPlugin";
 import { NumberPlugin } from "./impl/NumberPlugin";
 import { PanelPlugin } from "./impl/panel/PanelPlugin";
 import { PlotlyPlugin } from "./impl/plotly/PlotlyPlugin";
+import { GrafanaTimeSeriesPlugin } from "./impl/grafana/GrafanaTimeSeriesPlugin";
 import { RadioPlugin } from "./impl/RadioPlugin";
 import { RangeSliderPlugin } from "./impl/RangeSliderPlugin";
 import { RefreshPlugin } from "./impl/RefreshPlugin";
@@ -80,6 +81,7 @@ export const UI_PLUGINS: IPlugin<any, unknown>[] = [
   new TextInputPlugin(),
   new VegaPlugin(),
   new PlotlyPlugin(),
+  new GrafanaTimeSeriesPlugin(),
   ChatPlugin,
   DataExplorerPlugin,
   DataFramePlugin,
